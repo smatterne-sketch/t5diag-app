@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="T5 diag">
+<meta name="theme-color" content="#16324f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>T5 diag</title>
+<style>
+:root{--blauw:#1f6feb;--rand:#d0d7de;--grijs:#6e7781}
+*{box-sizing:border-box}
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1f2328;line-height:1.45;background:#f6f8fa}
+header{background:#16324f;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header h1{font-size:1.15em;margin:0}header .sub{color:#c9d6e3;font-size:.85em}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+.kaart{background:#fff;border:1px solid var(--rand);border-radius:12px;padding:12px 16px;margin:12px 0}
+h2{font-size:1.15em;margin:.4em 0 .5em}h3{font-size:1em;margin:1em 0 .3em}
+.knop{display:inline-block;background:var(--blauw);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:1em;text-decoration:none;cursor:pointer}
+.knop.grijs{background:var(--grijs)}.knop.rood{background:#cf222e}.knop.klein{padding:6px 11px;font-size:.92em}
+input[type=text],input[type=number]{font-size:16px;padding:8px;border:1px solid var(--rand);border-radius:8px;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.9em;background:#fff}
+td,th{border:1px solid var(--rand);padding:5px 8px;text-align:left;vertical-align:top}th{background:#f3f4f6}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.conclusie{background:#fff7e6;border-left:4px solid #f0a500;padding:8px 14px;border-radius:6px}
+.conclusie.ok{background:#eefaf0;border-left-color:#2ca02c}.conclusie ul{margin:.3em 0;padding-left:1.2em}
+.waarsch{color:#8a5300}.fout{background:#ffebe9;border-left:4px solid #cf222e;padding:10px 14px;border-radius:6px}
+.sub{color:var(--grijs);font-size:.88em}
+.log{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #eee;padding:10px 0}
+.log:first-child{border-top:0}.log .info{flex:1;min-width:0}.log .naam{font-weight:600;word-break:break-all}
+.log input[type=checkbox]{width:22px;height:22px;margin-top:2px}
+.badge{display:inline-block;border-radius:10px;padding:1px 8px;font-size:.8em;margin:2px 4px 0 0;background:#eaeef2}
+.badge.R1,.badge.R3{background:#ffd8d3}.badge.R2{background:#ffe2c2}.badge.R5,.badge.R6{background:#e8dcff}.badge.R7,.badge.R8{background:#dbe9f6}
+.grafiek{position:relative;margin:6px 0 14px}.grafiek canvas{width:100%;display:block;touch-action:pan-y;background:#fff;border:1px solid #eee;border-radius:8px}
+.uitlees{font-size:.82em;color:#333;min-height:1.3em;font-variant-numeric:tabular-nums}
+nav.terug{margin:4px 0 8px}nav.terug a{color:var(--blauw);text-decoration:none;font-weight:600}
+pre{white-space:pre-wrap;background:#f6f8fa;padding:8px;font-size:.8em;border-radius:6px}
+details summary{cursor:pointer;color:var(--blauw)}
+.knop.groot{display:block;text-align:center;font-size:1.25em;padding:16px}
+.tegels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tegel{border:1px solid var(--rand);border-radius:10px;padding:10px;text-align:center}
+.tegel .w{font-size:2em;font-weight:700;font-variant-numeric:tabular-nums}.tegel .l{font-size:.85em;color:var(--grijs)}
+.tegel.rood{background:#ffd8d3;border-color:#cf222e}
+.alarm{background:#f0a500;color:#000;font-size:1.4em;font-weight:700;text-align:center;padding:16px;border-radius:12px;margin:12px 0}
+.alarm.kritiek{background:#cf222e;color:#fff}
+.rij{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header><h1>T5 BiTDI – diagnose</h1><div class="sub" id="versie"></div></header>
+<main id="app"><p>Laden…</p></main>
+<script src="t5core.js"></script>
+<script src="elm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
